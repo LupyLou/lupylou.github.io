@@ -1,17 +1,9 @@
 import React from 'react';
 import './App.module.scss';
-import BaseLayout from "./components/BaseLayout";
-import {BrowserRouter} from "react-router-dom";
+import BeachScene from './components/beach/BeachScene';
 
 function App() {
-   return (
-      <div>
-         <BrowserRouter>
-            <BaseLayout/>
-         </BrowserRouter>
-      </div>
-   );
+  return <BeachScene />;
 }
-
 
 export default App;

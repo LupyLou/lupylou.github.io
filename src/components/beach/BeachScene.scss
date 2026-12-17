@@ -1,0 +1,500 @@
+.beachStage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ---------- SUBTLE STORYBOOK TITLE OVER UPPER-LEFT SUNSET SEA ---------- */
+.beachHeader {
+  position: absolute;
+  top: clamp(22px, 4.5vh, 48px);
+  left: clamp(24px, 4.5vw, 64px);
+  z-index: 16;
+  text-align: left;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+
+  &.dimmed {
+    opacity: 0.28;
+  }
+}
+
+.beachName {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #fff4e4;
+  text-shadow:
+    0 2px 18px rgba(14, 58, 74, 0.42),
+    0 1px 3px rgba(20, 48, 62, 0.35);
+}
+
+.beachSubtitle {
+  margin: 3px 0 0;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 600;
+  color: rgba(255, 232, 206, 0.92);
+  text-shadow: 0 2px 12px rgba(14, 58, 74, 0.4);
+}
+
+/* ---------- INTERACTIVE BEACH ITEMS LAYER ---------- */
+.shoreItemsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.beachItemBtn {
+  position: absolute;
+  pointer-events: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  outline: none;
+
+  &:focus-visible .itemVisualWrap {
+    outline: 2.5px dashed rgba(255, 236, 210, 0.85);
+    outline-offset: 6px;
+    border-radius: 24px;
+  }
+}
+
+.itemVisualWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.itemArtwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+// Long soft directional sunset shadow cast AWAY from the unseen upper-left horizon sun (toward lower-right)
+.sunsetShadow {
+  position: absolute;
+  left: 14%;
+  bottom: 4%;
+  width: 92%;
+  height: 30%;
+  transform: rotate(16deg);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 42% 50%,
+    rgba(116, 66, 74, 0.34) 0%,
+    rgba(132, 76, 80, 0.16) 52%,
+    rgba(132, 76, 80, 0) 80%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   STAGGERED DIAGONAL PERSPECTIVE (lower-left foreground -> upper-right vanishing point)
+   ===================================================================== */
+
+/* 1. CENTER-MIDGROUND (parallel to sandcastle, further back in dry sand): Boat + Ramona (Inicio) */
+.boatItem {
+  left: 47vw;
+  top: clamp(325px, 60.5vh, 650px);
+  width: clamp(175px, 18.5vw, 280px);
+  z-index: 15;
+
+  .sunsetShadow {
+    left: 16%;
+    bottom: 6%;
+    width: 92%;
+    height: 34%;
+    transform: rotate(15deg);
+  }
+
+  // Only the tail animates faster on hover (no scaling of the boat!)
+  &:hover .dogTailSvg,
+  &:focus-visible .dogTailSvg {
+    animation-name: ramonaTailWagFast;
+    animation-duration: 0.28s;
+  }
+}
+
+/* Ramona's arched, slightly furry black tail with delicate white tip pointing UP */
+.dogTailSvg {
+  position: absolute;
+  left: 59.5%;
+  top: 34.2%;
+  width: 15.5%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 36% 88%;
+  animation: ramonaTailWagCalm 1.3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 2. FOREGROUND LOWER-LEFT: Conch Shell + Hermit Crab peek & snap on hover (Sobre mí) */
+.shellItem {
+  left: clamp(110px, 19vw, 310px);
+  top: clamp(350px, 67.5vh, 710px);
+  width: clamp(64px, 6vw, 90px);
+  z-index: 14;
+
+  .sunsetShadow {
+    left: 18%;
+    bottom: 8%;
+    width: 86%;
+    height: 28%;
+    transform: rotate(14deg);
+  }
+}
+
+/* Hermit crab container positioned directly over the rosy mouth opening of the conch shell */
+.crabStage {
+  position: absolute;
+  left: 10%;
+  top: 40%;
+  width: 64%;
+  height: 54%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+  // Clips along the upper-right shell rim so the crab truly emerges from INSIDE the shell
+  clip-path: polygon(0% 100%, 0% 24%, 46% 4%, 92% 0%, 100% 38%, 74% 100%);
+}
+
+.crabSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  transform: translate(58%, -28%) scale(0.76) rotate(12deg);
+  transform-origin: 65% 45%;
+}
+
+.crabActive {
+  .crabSvg {
+    animation: crabPeekAndHide 1.85s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  }
+
+  .crabClawTop {
+    transform-origin: 34px 44px;
+    animation: crabSnapTop 1.85s ease-in-out forwards;
+  }
+
+  .crabClawBottom {
+    transform-origin: 34px 48px;
+    animation: crabSnapBottom 1.85s ease-in-out forwards;
+  }
+
+  .crabArm {
+    transform-origin: 48px 54px;
+    animation: crabArmLift 1.85s ease-in-out forwards;
+  }
+}
+
+/* 3. BACKGROUND-MID UPPER-RIGHT: Sandcastle + Fluttering Flag on hover (Proyectos) */
+.castleItem {
+  left: 76.5vw;
+  top: clamp(155px, 33vh, 360px);
+  width: clamp(145px, 14.5vw, 225px);
+  z-index: 13;
+
+  .sunsetShadow {
+    left: 18%;
+    bottom: 6%;
+    width: 90%;
+    height: 28%;
+    transform: rotate(17deg);
+  }
+
+  // Flag ripples briskly in the sea breeze ONLY on hover (no scaling of the castle!)
+  &:hover .flagFabric,
+  &:focus-visible .flagFabric {
+    animation: flagWaveCloth 0.65s ease-in-out infinite;
+  }
+
+  &:hover .flagTailTip,
+  &:focus-visible .flagTailTip {
+    animation: flagWaveTip 0.65s ease-in-out infinite;
+  }
+
+  &:hover .flagFoldShine,
+  &:focus-visible .flagFoldShine {
+    animation: flagFoldShimmer 0.65s linear infinite;
+  }
+}
+
+/* Painterly coral pennant attached precisely to the sandcastle's wooden mast */
+.castleFlagSvg {
+  position: absolute;
+  left: 53.7%;
+  top: 0.4%;
+  width: 20.5%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.flagFabric {
+  transform-origin: 3px 38px;
+}
+
+.flagTailTip {
+  transform-origin: 68px 42px;
+}
+
+/* ---------- UNIFYING UNSEEN-HORIZON SUNSET ATMOSPHERIC GLAZE ---------- */
+.sunsetAtmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 72% 62% at 6% 4%,
+      rgba(255, 204, 146, 0.14) 0%,
+      rgba(250, 172, 128, 0.05) 42%,
+      rgba(250, 172, 128, 0) 75%
+    ),
+    radial-gradient(
+      ellipse 70% 65% at 96% 96%,
+      rgba(96, 54, 76, 0.09) 0%,
+      rgba(96, 54, 76, 0) 68%
+    );
+}
+
+.sunsetWarmGlow {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 0% 0%,
+    rgba(255, 214, 168, 0.16) 0%,
+    rgba(255, 186, 138, 0.05) 36%,
+    rgba(255, 186, 138, 0) 68%
+  );
+}
+
+/* ---------- ANIMATION KEYFRAMES ---------- */
+@keyframes ramonaTailWagCalm {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(13deg);
+  }
+}
+
+@keyframes ramonaTailWagFast {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes crabPeekAndHide {
+  0% {
+    opacity: 0;
+    transform: translate(58%, -28%) scale(0.76) rotate(12deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(16%, -4%) scale(0.95) rotate(2deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(4%, 4%) scale(1) rotate(-3deg);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(4%, 4%) scale(1) rotate(-2deg);
+  }
+  84% {
+    opacity: 0.92;
+    transform: translate(28%, -10%) scale(0.9) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(58%, -28%) scale(0.76) rotate(12deg);
+  }
+}
+
+@keyframes crabArmLift {
+  0%,
+  22% {
+    transform: rotate(0deg);
+  }
+  32%,
+  58% {
+    transform: rotate(14deg) translate(-2px, -3px);
+  }
+  72%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes crabSnapTop {
+  0%,
+  26% {
+    transform: rotate(0deg);
+  }
+  34% {
+    transform: rotate(32deg);
+  }
+  41% {
+    transform: rotate(-6deg);
+  }
+  48% {
+    transform: rotate(28deg);
+  }
+  55% {
+    transform: rotate(-6deg);
+  }
+  66%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes crabSnapBottom {
+  0%,
+  26% {
+    transform: rotate(0deg);
+  }
+  34% {
+    transform: rotate(-22deg);
+  }
+  41% {
+    transform: rotate(5deg);
+  }
+  48% {
+    transform: rotate(-18deg);
+  }
+  55% {
+    transform: rotate(5deg);
+  }
+  66%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes flagWaveCloth {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  25% {
+    transform: skewY(-5.5deg) scaleX(0.96);
+  }
+  50% {
+    transform: skewY(3.5deg) scaleX(1.03);
+  }
+  75% {
+    transform: skewY(-3.5deg) scaleX(0.97);
+  }
+}
+
+@keyframes flagWaveTip {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotate(7deg) translateY(3px);
+  }
+  50% {
+    transform: rotate(-8deg) translateY(-3px);
+  }
+  75% {
+    transform: rotate(5deg) translateY(2px);
+  }
+}
+
+@keyframes flagFoldShimmer {
+  0% {
+    transform: translateX(-22px);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translateX(52px);
+    opacity: 0.08;
+  }
+}
+
+/* ---------- RESPONSIVE ADJUSTMENTS (TABLET & MOBILE) ---------- */
+@media (max-width: 960px) {
+  .shellItem {
+    left: 22vw;
+    top: 76vh;
+    width: clamp(54px, 7.5vw, 76px);
+  }
+
+  .boatItem {
+    left: 44vw;
+    top: 57vh;
+    width: clamp(165px, 24vw, 235px);
+  }
+
+  .castleItem {
+    left: 70vw;
+    top: 37vh;
+    width: clamp(135px, 20vw, 195px);
+  }
+}
+
+@media (max-width: 640px) {
+  .beachHeader {
+    top: 18px;
+    left: 18px;
+  }
+
+  .shellItem {
+    left: 24vw;
+    top: 80vh;
+    width: 16vw;
+  }
+
+  .boatItem {
+    left: 38vw;
+    top: 54vh;
+    width: 44vw;
+  }
+
+  .castleItem {
+    left: 58vw;
+    top: 32vh;
+    width: 34vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dogTailSvg,
+  .crabActive .crabSvg,
+  .castleItem:hover .flagFabric,
+  .castleItem:hover .flagTailTip,
+  .castleItem:hover .flagFoldShine {
+    animation: none;
+  }
+}

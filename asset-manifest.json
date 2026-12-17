@@ -1,20 +1,22 @@
 {
   "files": {
-    "main.css": "/static/css/main.7d192673.css",
-    "main.js": "/static/js/main.11d9dd47.js",
-    "static/media/cover.jpg": "/static/media/cover.2e366ddcef4562d97e97.jpg",
+    "main.css": "/static/css/main.da30c3bf.css",
+    "main.js": "/static/js/main.cf84fd95.js",
     "static/media/self.png": "/static/media/self.6848310825968ebcf80c.png",
+    "static/media/boat-dog.png": "/static/media/boat-dog.e1062b754a58407dc17b.png",
+    "static/media/conch-shell.png": "/static/media/conch-shell.f58dd3bcc353fad1a31d.png",
+    "static/media/sandcastle.png": "/static/media/sandcastle.0ca84578203b5094af77.png",
     "static/media/2.png": "/static/media/2.63fdf795b22c4132a531.png",
-    "static/media/Guadalupe-Martinez-Vargas-CV.pdf": "/static/media/Guadalupe-Martinez-Vargas-CV.346d275529c17565a29c.pdf",
     "static/media/1.png": "/static/media/1.b14835eda32e6b9de1c0.png",
+    "static/media/Guadalupe-Martinez-Vargas-CV.pdf": "/static/media/Guadalupe-Martinez-Vargas-CV.956aa3bfa10b7e886cb7.pdf",
     "static/media/3.png": "/static/media/3.c2c26f0be36227d7285c.png",
+    "static/media/cover.jpg": "/static/media/cover.9c5aba9d9cc71811f411.jpg",
     "static/media/Charter Regular.otf": "/static/media/Charter Regular.bd7839ef6727789d3480.otf",
-    "index.html": "/index.html",
-    "main.7d192673.css.map": "/static/css/main.7d192673.css.map",
-    "main.11d9dd47.js.map": "/static/js/main.11d9dd47.js.map"
+    "static/media/Charter Bold.otf": "/static/media/Charter Bold.428d3da13704b9849f2e.otf",
+    "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.7d192673.css",
-    "static/js/main.11d9dd47.js"
+    "static/css/main.da30c3bf.css",
+    "static/js/main.cf84fd95.js"
   ]
 }
