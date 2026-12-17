@@ -58,7 +58,7 @@ export default function BeachScene() {
       <header className={`beachHeader ${activeSection ? 'dimmed' : ''}`}>
         <h1 className="beachName">Guadalupe Martínez</h1>
         <p className="beachSubtitle">
-          Comunicación · Liderazgo Funcional · Data Science
+          Comunicación • Gestión de proyectos y servicios • Integración de diseños funcionales y técnicos
         </p>
       </header>
 

@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.da30c3bf.css",
-    "main.js": "/static/js/main.cf84fd95.js",
+    "main.css": "/static/css/main.b4df111f.css",
+    "main.js": "/static/js/main.17bdfd23.js",
     "static/media/self.png": "/static/media/self.6848310825968ebcf80c.png",
     "static/media/boat-dog.png": "/static/media/boat-dog.e1062b754a58407dc17b.png",
     "static/media/conch-shell.png": "/static/media/conch-shell.f58dd3bcc353fad1a31d.png",
@@ -13,10 +13,12 @@
     "static/media/cover.jpg": "/static/media/cover.9c5aba9d9cc71811f411.jpg",
     "static/media/Charter Regular.otf": "/static/media/Charter Regular.bd7839ef6727789d3480.otf",
     "static/media/Charter Bold.otf": "/static/media/Charter Bold.428d3da13704b9849f2e.otf",
-    "index.html": "/index.html"
+    "index.html": "/index.html",
+    "main.b4df111f.css.map": "/static/css/main.b4df111f.css.map",
+    "main.17bdfd23.js.map": "/static/js/main.17bdfd23.js.map"
   },
   "entrypoints": [
-    "static/css/main.da30c3bf.css",
-    "static/js/main.cf84fd95.js"
+    "static/css/main.b4df111f.css",
+    "static/js/main.17bdfd23.js"
   ]
 }

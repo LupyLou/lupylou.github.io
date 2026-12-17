@@ -30,17 +30,22 @@ export const info = {
     miniBio: [
         {
             emoji: "💼",
-            text: "Líder Funcional",
+            text: "Gestión de Proyectos y Servicios",
             link: ""
         },
         {
             emoji: '🎓',
-            text: 'Marketing Digital',
+            text: 'Análisis Funcional y Procesos',
             link: ""
         },
         {
             emoji: '☕',
             text: 'Oracle Data Science',
+            link: ""
+        },
+        {
+            emoji: '📊',
+            text: 'Business Intelligence & Data Analytics',
             link: ""
         },
         {
